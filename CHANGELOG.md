@@ -8,5 +8,5 @@ All notable changes to this project will be documented in this file.
 - Playful clipboard icon (restored OG variant) and notification glyph.
 - Installable Makefile with uninstall target and optional icon/desktop cache refresh.
 ### Changed
-- Adopted the Sardonic Open License 2025 (SOL-25) to keep things permissive yet pointed.
+- Adopted the Do What The Fuck You Want To Public License (WTFPL) for maximum sardonic flair.
 - Reauthored the README in a 2025-style “snark-first” voice with updated install and release guidance.

@@ -2,7 +2,7 @@
 
 > A clipboard plugin for Geeqie that delivers the image, the notification, and a side order of 2025-era sarcasm.
 
-This project keeps Geeqie’s plugin expectations—desktop entries with `Categories=X-Geeqie`, helpers on your `PATH`, and a respectful nod to XDG layouts—while cutting through the beige with a tart README and a license that side-eyes extractive use. citeturn3open0turn3open1
+This project keeps Geeqie’s plugin expectations—desktop entries with `Categories=X-Geeqie`, helpers on your `PATH`, and a respectful nod to XDG layouts—while cutting through the beige with a tart README and a license that side-eyes extractive use. citeturn1search0
 
 ## Features (Because Bullet Points Still Sell Software)
 - **One-shot Wayland clipboard capture** powered by `wl-copy`, wrapped in a helper that actually checks exit codes.
@@ -10,9 +10,9 @@ This project keeps Geeqie’s plugin expectations—desktop entries with `Catego
 - **Notification awareness** via D-Bus (`qdbus6`, `qdbus`) or `kdialog`, complete with opt-in environment overrides.
 - **Geeqie-native install** so the action surfaces in *Edit ▸ Configure Plugins* without manual XML spelunking. citeturn3open0
 
-## Why the Sardonic License?
-Open source maintainers spent 2025 begging megacorps to stop treating community code like a bottomless buffet, from the OpenSSF’s plea for sustainable funding to headline-grabbing licensing experiments. citeturn4open0turn4open1turn4open2  
-The Sardonic Open License 2025 (SOL-25) keeps the freedoms of permissive licensing while reminding users that the commons survives on more than vibes. See [`LICENSE`](./LICENSE).
+## Why the WTFPL?
+Because nothing says “fun sardonic license” like the original Do What The Fuck You Want To Public License. It’s an OSI-adjacent meme classic that grants every permission with exactly one condition: do whatever you want. citeturn0search7turn0search3  
+Yes, there’s even a 2025 “WTFPL+” remix making the rounds, but we’re sticking with the canonical Version 2 for simplicity. citeturn0search0
 
 ## Install It Already
 ### TL;DR (user-local)
@@ -73,4 +73,4 @@ Use at your own risk; distro packagers, you know the drill.
 `CHANGELOG.md` documents every release. If the entry sounds grumpy, it was probably a midnight bug hunt.
 
 ## License
-[Sardonic Open License 2025 (SOL-25)](./LICENSE) — permissive rights with pointed commentary.
+[Do What The Fuck You Want To Public License, Version 2](./LICENSE) — the anarchic classic in all its one-clause glory. citeturn0search7turn0search2
