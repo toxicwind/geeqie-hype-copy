@@ -1,0 +1,4 @@
+# build artifacts
+*.tar.gz
+*.zip
+.DS_Store

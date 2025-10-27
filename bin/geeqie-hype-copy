@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -euo pipefail
+unset BASH_ENV
+
+usage() {
+  echo "geeqie-hype-copy: usage: geeqie-hype-copy <image>" >&2
+}
+
+file=${1:-}
+if [[ -z $file ]]; then
+  usage
+  exit 1
+fi
+if [[ ! -f $file ]]; then
+  echo "geeqie-hype-copy: missing file: $file" >&2
+  exit 2
+fi
+
+if ! command -v wl-copy >/dev/null 2>&1; then
+  echo "geeqie-hype-copy: wl-copy not found" >&2
+  exit 3
+fi
+
+mime=$(file -b --mime-type -- "$file" 2>/dev/null || echo application/octet-stream)
+copy=(wl-copy --paste-once --type "$mime")
+
+ICON_NAME=${GEEQIE_CLIP_ICON_NAME:-hypebrut-copy}
+icon_candidates=()
+if [[ -n ${GEEQIE_CLIP_ICON:-} ]]; then
+  icon_candidates+=("$GEEQIE_CLIP_ICON")
+fi
+xdg_icon_dir="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+icon_candidates+=(
+  "$xdg_icon_dir/hicolor/128x128/apps/${ICON_NAME}.png"
+  "$xdg_icon_dir/hicolor/256x256/apps/${ICON_NAME}.png"
+  "$HOME/.local/share/icons/${ICON_NAME}.png"
+)
+
+icon_path=""
+for candidate in "${icon_candidates[@]}"; do
+  if [[ -n $candidate && -f $candidate ]]; then
+    icon_path=$candidate
+    break
+  fi
+done
+
+if [[ -n ${GEEQIE_CLIP_ICON_HINT:-} ]]; then
+  icon_hint=$GEEQIE_CLIP_ICON_HINT
+elif [[ -n $icon_path ]]; then
+  icon_hint=$icon_path
+else
+  icon_hint=$ICON_NAME
+fi
+
+if command -v timeout >/dev/null 2>&1; then
+  timeout 3s "${copy[@]}" <"$file" || {
+    echo "geeqie-hype-copy: wl-copy timed out" >&2
+    exit 4
+  }
+else
+  "${copy[@]}" <"$file" || {
+    echo "geeqie-hype-copy: wl-copy failed" >&2
+    exit 4
+  }
+fi
+
+basename=$(basename -- "$file")
+
+notify() {
+  local title=$1
+  local body=$2
+  local timeout_ms=${GEEQIE_CLIP_NOTIFY_MS:-2200}
+  local timeout_s=$(((timeout_ms + 999) / 1000))
+  if command -v qdbus6 >/dev/null 2>&1; then
+    qdbus6 org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.Notify \
+      "Geeqie Clipboard" 0 "$icon_hint" "$title" "$body" [] {} "$timeout_ms" >/dev/null 2>&1 && return 0
+  fi
+  if command -v qdbus >/dev/null 2>&1; then
+    qdbus org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.Notify \
+      "Geeqie Clipboard" 0 "$icon_hint" "$title" "$body" [] {} "$timeout_ms" >/dev/null 2>&1 && return 0
+  fi
+  if command -v kdialog >/dev/null 2>&1; then
+    if [[ -n $icon_path && -f $icon_path ]]; then
+      kdialog --passivepopup "$title: $body" "$timeout_s" --title "Geeqie Clipboard" --icon "$icon_path" >/dev/null 2>&1 && return 0
+    else
+      kdialog --passivepopup "$title: $body" "$timeout_s" --title "Geeqie Clipboard" --icon "$ICON_NAME" >/dev/null 2>&1 && return 0
+    fi
+  fi
+  return 1
+}
+
+notify "Image copied" "$basename" || {
+  echo "geeqie-hype-copy: failed to show notification" >&2
+  exit 5
+}
